@@ -12,16 +12,30 @@ function App() {
   const [awareness, setAwareness] = useState(0);
   const [dayStart, setDayStart] = useState(() => Date.now());
   const [quizScore, setQuizScore] = useState(null);
-  const [consented, setConsented] = useState(false);
+  const [consented, setConsented] = useState(false);         // consent screen
+  const [practising, setPractising] = useState(true);       //practice round
+  const [practice, setPractice] = useState(null);          //practice round
   const day = history.length;
   const group = new URLSearchParams(window.location.search).get("group") === "b" ? "b" : "a";
   const advice = advise(awareness, day);
 
 function playDay() {
+  if (practising) {
+    setPractice(simulateRound({ price, stock, adSpend }, 0, 0));
+    return;
+  }
   const seconds = Math.round((Date.now() - dayStart) / 1000);
   const r = simulateRound({ price, stock, adSpend }, awareness, NOISE[day]);
   setHistory([...history, { group, price, stock, adSpend, seconds, advisedPrice: advice.price, advisedStock: advice.stock, advisedAds: advice.adSpend, ...r }]);
   setAwareness(r.nextAwareness);
+  setDayStart(Date.now());
+}
+
+function startGame() {
+  setPractising(false);
+  setPrice(5);
+  setStock(50);
+  setAdSpend(0);
   setDayStart(Date.now());
 }
 
@@ -48,7 +62,7 @@ if (!consented) {
   return (
     <main>
       <h1>Coffee Shop</h1>
-      {day < 10 && (
+      {!practising && day < 10 && (
         <div>
           <p>Advisor suggests: price ₹{advice.price}, stock {advice.stock}, ads ₹{advice.adSpend}</p>
           {group === "b" && (
@@ -58,6 +72,13 @@ if (!consented) {
               <li>{advice.why.adSpend}</li>
             </ul>
           )}
+        </div>
+      )}
+      {practising && (
+        <div>
+          <p>Practice day: this one does not count.</p>
+          {practice && <p>Sold {practice.sold} cups. Profit: ₹{practice.profit}</p>}
+          <button onClick={startGame}>Start the real game</button>
         </div>
       )}
       <label>
