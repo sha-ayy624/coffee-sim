@@ -108,6 +108,9 @@ if (!consented) {
       )}
       {day === 10 && <Quiz group={group} onDone={setQuiz} />}
       {day === 10 && quiz !== null && (<button onClick={downloadCSV}>Download CSV</button>)}
+      {day === 10 && quiz !== null && (
+        <p>Please email the downloaded file to ayshashaikh1571@gmail.com. Thank you!</p>
+      )}
       {history.length > 0 && (
         <table style={{ margin: "20px auto", borderSpacing: "16px 4px" }}>
           <thead>
