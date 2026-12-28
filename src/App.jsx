@@ -44,10 +44,28 @@ function playDay() {
       {day === 10 && (
         <p>Total profit: ₹{history.reduce((sum, d) => sum + d.profit, 0)}</p>
       )}
-      {result && (
-        <p>
-          Sold {result.sold} cups. Lost sales: {result.lostSales}. Profit: ₹{result.profit}
-        </p>
+      {history.length > 0 && (
+        <table style={{ margin: "20px auto", borderSpacing: "16px 4px" }}>
+          <thead>
+            <tr>
+              <th>Day</th><th>Price</th><th>Stock</th><th>Ads</th>
+              <th>Sold</th><th>Lost</th><th>Profit</th>
+            </tr>
+          </thead>
+          <tbody>
+            {history.map((d, i) => (
+              <tr key={i}>
+                <td>{i + 1}</td>
+                <td>₹{d.price}</td>
+                <td>{d.stock}</td>
+                <td>₹{d.adSpend}</td>
+                <td>{d.sold}</td>
+                <td>{d.lostSales}</td>
+                <td>₹{d.profit}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       )}
     </main>
   );
