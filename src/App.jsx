@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { simulateRound, NOISE } from "./game";
+import { advise } from "./advisor";
 
 function App() {
   const [price, setPrice] = useState(5);
@@ -9,17 +10,19 @@ function App() {
   const [awareness, setAwareness] = useState(0);
   const [dayStart, setDayStart] = useState(() => Date.now());
   const day = history.length;
+  const group = new URLSearchParams(window.location.search).get("group") === "b" ? "b" : "a";
+  const advice = advise(awareness, day);
 
 function playDay() {
   const seconds = Math.round((Date.now() - dayStart) / 1000);
   const r = simulateRound({ price, stock, adSpend }, awareness, NOISE[day]);
-  setHistory([...history, { price, stock, adSpend, seconds, ...r }]);
+  setHistory([...history, { group, price, stock, adSpend, seconds, advisedPrice: advice.price, advisedStock: advice.stock, advisedAds: advice.adSpend, ...r }]);
   setAwareness(r.nextAwareness);
   setDayStart(Date.now());
 }
 
 function downloadCSV() {
-  const keys = ["price", "stock", "adSpend", "demand", "sold", "lostSales", "profit", "seconds"];
+  const keys = ["group", "price", "stock", "adSpend", "advisedPrice", "advisedStock", "advisedAds", "demand", "sold", "lostSales", "profit", "seconds"];
   const header = ["day", ...keys].join(",");
   const rows = history.map((d, i) => [i + 1, ...keys.map((k) => d[k])].join(","));
   const file = new Blob([[header, ...rows].join("\n")], { type: "text/csv" });
@@ -34,6 +37,18 @@ function downloadCSV() {
   return (
     <main>
       <h1>Coffee Shop</h1>
+      {day < 10 && (
+        <div>
+          <p>Advisor suggests: price ₹{advice.price}, stock {advice.stock}, ads ₹{advice.adSpend}</p>
+          {group === "b" && (
+            <ul>
+              <li>{advice.why.price}</li>
+              <li>{advice.why.stock}</li>
+              <li>{advice.why.adSpend}</li>
+            </ul>
+          )}
+        </div>
+      )}
       <label>
         Price (₹)
         <input type="number" min="1" max="8" value={price}
