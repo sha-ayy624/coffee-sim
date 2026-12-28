@@ -11,7 +11,7 @@ function App() {
   const [history, setHistory] = useState([]);
   const [awareness, setAwareness] = useState(0);
   const [dayStart, setDayStart] = useState(() => Date.now());
-  const [quizScore, setQuizScore] = useState(null);
+  const [quiz, setQuiz] = useState(null);
   const [consented, setConsented] = useState(false);         // consent screen
   const [practising, setPractising] = useState(true);       //practice round
   const [practice, setPractice] = useState(null);          //practice round
@@ -41,8 +41,8 @@ function startGame() {
 
 function downloadCSV() {
   const keys = ["group", "price", "stock", "adSpend", "advisedPrice", "advisedStock", "advisedAds", "demand", "sold", "lostSales", "profit", "seconds"];
-  const header = ["day", ...keys, "quizScore"].join(",");
-  const rows = history.map((d, i) => [i + 1, ...keys.map((k) => d[k]), quizScore].join(","));
+  const header = ["day", ...keys, ...Object.keys(quiz)].join(",");
+  const rows = history.map((d, i) => [i + 1, ...keys.map((k) => d[k]), ...Object.values(quiz)].join(","));
   const file = new Blob([[header, ...rows].join("\n")], { type: "text/csv" });
 
   const link = document.createElement("a");
@@ -106,8 +106,8 @@ if (!consented) {
       {day === 10 && (
         <p>Total profit: ₹{history.reduce((sum, d) => sum + d.profit, 0)}</p>
       )}
-      {day === 10 && <Quiz group={group} onDone={setQuizScore} />}
-      {day === 10 && quizScore !== null && (<button onClick={downloadCSV}>Download CSV</button>)}
+      {day === 10 && <Quiz group={group} onDone={setQuiz} />}
+      {day === 10 && quiz !== null && (<button onClick={downloadCSV}>Download CSV</button>)}
       {history.length > 0 && (
         <table style={{ margin: "20px auto", borderSpacing: "16px 4px" }}>
           <thead>
