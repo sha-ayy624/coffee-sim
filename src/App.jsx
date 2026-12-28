@@ -7,13 +7,28 @@ function App() {
   const [adSpend, setAdSpend] = useState(0);
   const [history, setHistory] = useState([]);
   const [awareness, setAwareness] = useState(0);
+  const [dayStart, setDayStart] = useState(() => Date.now());
   const day = history.length;
-  const result = history[day - 1];
 
 function playDay() {
+  const seconds = Math.round((Date.now() - dayStart) / 1000);
   const r = simulateRound({ price, stock, adSpend }, awareness, NOISE[day]);
-  setHistory([...history, { price, stock, adSpend, ...r }]);
+  setHistory([...history, { price, stock, adSpend, seconds, ...r }]);
   setAwareness(r.nextAwareness);
+  setDayStart(Date.now());
+}
+
+function downloadCSV() {
+  const keys = ["price", "stock", "adSpend", "demand", "sold", "lostSales", "profit", "seconds"];
+  const header = ["day", ...keys].join(",");
+  const rows = history.map((d, i) => [i + 1, ...keys.map((k) => d[k])].join(","));
+  const file = new Blob([[header, ...rows].join("\n")], { type: "text/csv" });
+
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(file);
+  link.download = "coffee-results.csv";
+  link.click();
+  URL.revokeObjectURL(link.href);
 }
 
   return (
@@ -43,6 +58,9 @@ function playDay() {
       <p>Days played: {day} / 10</p>
       {day === 10 && (
         <p>Total profit: ₹{history.reduce((sum, d) => sum + d.profit, 0)}</p>
+      )}
+      {day === 10 && (
+        <button onClick={downloadCSV}>Download CSV</button>
       )}
       {history.length > 0 && (
         <table style={{ margin: "20px auto", borderSpacing: "16px 4px" }}>
