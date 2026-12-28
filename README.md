@@ -18,7 +18,7 @@ Demand depends on price, advertising and some random variation. Advertising work
  
 A rule-based advisor suggests a price, stock level and ad spend each day. Participants are assigned to one of two versions that receive the same rules for suggestions. One version also shows the reasons behind them.
  
-After day 10, a five-question quiz measures how well the player understood the game.
+After day 10, players rate their understanding, then answer nine questions: four on stated rules and five that apply them to new situations.
  
 ## Data collected
  
