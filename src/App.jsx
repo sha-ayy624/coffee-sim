@@ -2,6 +2,7 @@ import { useState } from "react";
 import { simulateRound, NOISE } from "./game";
 import { advise } from "./advisor";
 import Quiz from "./Quiz";
+import Consent from "./Consent";
 
 function App() {
   const [price, setPrice] = useState(5);
@@ -11,6 +12,7 @@ function App() {
   const [awareness, setAwareness] = useState(0);
   const [dayStart, setDayStart] = useState(() => Date.now());
   const [quizScore, setQuizScore] = useState(null);
+  const [consented, setConsented] = useState(false);
   const day = history.length;
   const group = new URLSearchParams(window.location.search).get("group") === "b" ? "b" : "a";
   const advice = advise(awareness, day);
@@ -34,6 +36,13 @@ function downloadCSV() {
   link.download = "coffee-results.csv";
   link.click();
   URL.revokeObjectURL(link.href);
+}
+
+if (!consented) {
+  return <Consent onAgree={() => {
+    setConsented(true);
+    setDayStart(Date.now());
+  }} />;
 }
 
   return (
