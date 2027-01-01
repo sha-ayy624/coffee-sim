@@ -5,13 +5,13 @@ export default function Consent({ onAgree }) {
   const [agree, setAgree] = useState(false);
 
   return (
-    <main style={{ maxWidth: 600, margin: "0 auto", textAlign: "left" }}>
+    <main>
       <h1>Before you start</h1>
       <p>This is an independent student project by Aysha Sharif about how people make decisions in a business game.</p>
       <ul>
-        <li>You will run a coffee shop for 10 days and answer a few questions. It takes about 10 minutes.</li>
+        <li>You will run a coffee shop for 10 days and answer a few questions. It takes about 10-15 minutes.</li>
         <li>The game records your choices, decision times and answers. It does not ask for your name.</li>
-        <li>At the end you download a file and send it to me. I will store it under an ID number, not your name.</li>
+        <li>Your answers are saved automatically to an online database under a random ID. Keep the ID shown at the end if you may want your data deleted.</li>
         <li>Taking part is voluntary. You can stop at any time by closing the page.</li>
         <li>Questions, or want your data deleted? Email- ayshashaikh1571@gmail.com.</li>
       </ul>

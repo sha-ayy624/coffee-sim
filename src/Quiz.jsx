@@ -84,15 +84,23 @@ export default function Quiz({ onDone }) {
       {WORKLOAD.map((w) => (
         <fieldset key={w.id}>
           <legend>{w.q}</legend>
-          {w.ends[0]}
-          <input type="range" min="0" max="100" step="5" value={load[w.id] ?? 50}
-            onChange={(e) => setLoad({ ...load, [w.id]: Number(e.target.value) })}
-            onPointerUp={(e) => setLoad({ ...load, [w.id]: Number(e.target.value) })} />
-          {w.ends[1]}
+          <div className="scale">
+            <p className="value">
+              {load[w.id] === undefined ? "Move or click the slider" : `Your answer: ${load[w.id]}`}
+            </p>
+            <div className="ends">
+              <span>0: {w.ends[0]}</span>
+              <span>50</span>
+              <span>100: {w.ends[1]}</span>
+            </div>
+            <input type="range" min="0" max="100" step="5" value={load[w.id] ?? 50}
+              onChange={(e) => setLoad({ ...load, [w.id]: Number(e.target.value) })}
+              onPointerUp={(e) => setLoad({ ...load, [w.id]: Number(e.target.value) })} />
+          </div>
         </fieldset>
       ))}
       <button onClick={submit} disabled={!complete || sent}>Submit answers</button>
-      {sent && <p>Answers saved. Thank you!</p>}
+      {sent && <p>Answers submitted. Thank you!</p>}
     </div>
   );
 }
